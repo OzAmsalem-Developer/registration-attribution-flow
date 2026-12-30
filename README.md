@@ -10,6 +10,8 @@ flowchart LR
   D --> E["Back to<br/>/?promo=SAVE20<br/>promo modal opens"]
 ```
 
+![A guest opens an ad link, signs up, and returns to the promo. The account page shows the campaign that was sent.](docs/demo.gif)
+
 ## Run it
 
 ```bash
