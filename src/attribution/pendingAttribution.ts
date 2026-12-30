@@ -1,6 +1,12 @@
 import { loadUser } from '../auth/session'
-import { readJson, writeJson } from '../storage'
-import { isStoredAttribution, resolveAttribution, type StoredAttribution } from './attribution'
+import { readJson, removeItem, writeJson } from '../storage'
+import {
+  getValidParams,
+  isStoredAttribution,
+  resolveAttribution,
+  type AttributionParams,
+  type StoredAttribution,
+} from './attribution'
 
 const ATTRIBUTION_KEY = 'pending-attribution'
 
@@ -21,4 +27,12 @@ export function captureAttribution(): void {
   if (next !== stored) {
     writeJson(ATTRIBUTION_KEY, next)
   }
+}
+
+export function getPendingAttribution(): AttributionParams | null {
+  return getValidParams(loadAttribution(), Date.now())
+}
+
+export function clearPendingAttribution(): void {
+  removeItem(ATTRIBUTION_KEY)
 }
