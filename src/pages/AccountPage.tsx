@@ -18,6 +18,20 @@ export function AccountPage() {
       <Button variant="outlined" onClick={logout}>
         Log out
       </Button>
+
+      <Typography variant="h6" component="h2">
+        Demo info
+      </Typography>
+      <Typography variant="body2">Attribution sent at sign-up:</Typography>
+      {user.attribution ? (
+        Object.entries(user.attribution).map(([name, value]) => (
+          <Typography key={name} variant="body2">
+            {name}: {value}
+          </Typography>
+        ))
+      ) : (
+        <Typography variant="body2">None</Typography>
+      )}
     </Stack>
   )
 }

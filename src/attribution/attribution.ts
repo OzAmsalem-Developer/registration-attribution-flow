@@ -53,19 +53,20 @@ export function getValidParams(
   return stored && !isExpired(stored, now) ? stored.params : null
 }
 
-export function isStoredAttribution(value: unknown): value is StoredAttribution {
-  if (
-    typeof value !== 'object' ||
-    value === null ||
-    !('capturedAt' in value) ||
-    typeof value.capturedAt !== 'number' ||
-    !('params' in value) ||
-    typeof value.params !== 'object' ||
-    value.params === null
-  ) {
-    return false
-  }
+export function isAttributionParams(value: unknown): value is AttributionParams {
+  if (typeof value !== 'object' || value === null) return false
   // An empty record would block real campaigns for 30 days.
-  const params: unknown[] = Object.values(value.params)
-  return params.length > 0 && params.every((param) => typeof param === 'string')
+  const values: unknown[] = Object.values(value)
+  return values.length > 0 && values.every((param) => typeof param === 'string')
+}
+
+export function isStoredAttribution(value: unknown): value is StoredAttribution {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'capturedAt' in value &&
+    typeof value.capturedAt === 'number' &&
+    'params' in value &&
+    isAttributionParams(value.params)
+  )
 }
