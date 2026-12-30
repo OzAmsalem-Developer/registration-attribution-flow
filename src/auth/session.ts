@@ -1,3 +1,5 @@
+import { readJson, removeItem, writeJson } from '../storage'
+
 const SESSION_KEY = 'session-user'
 
 export type User = {
@@ -19,30 +21,15 @@ function isUser(value: unknown): value is User {
   )
 }
 
-// localStorage can be blocked, full, or hold corrupt data. None of these may
-// crash the app: the user is then treated as a guest or kept in memory only.
-
 export function loadUser(): User | null {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(SESSION_KEY) ?? 'null')
-    return isUser(value) ? value : null
-  } catch {
-    return null
-  }
+  const value = readJson(SESSION_KEY)
+  return isUser(value) ? value : null
 }
 
 export function saveUser(user: User): void {
-  try {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(user))
-  } catch {
-    // The session still works until the page is reloaded.
-  }
+  writeJson(SESSION_KEY, user)
 }
 
 export function clearUser(): void {
-  try {
-    localStorage.removeItem(SESSION_KEY)
-  } catch {
-    // Nothing was stored, so there is nothing to clear.
-  }
+  removeItem(SESSION_KEY)
 }
