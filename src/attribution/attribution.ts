@@ -14,7 +14,7 @@ type Visit = {
 
 const ATTRIBUTION_WINDOW_MS = 30 * 24 * 60 * 60 * 1000
 
-function isAttributionParam(name: string): boolean {
+export function isAttributionParam(name: string): boolean {
   return name.startsWith('utm_') || ['ref', 'gclid', 'fbclid'].includes(name)
 }
 
